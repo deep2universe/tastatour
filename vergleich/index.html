@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>TASTATOUR · Desktop und Web im Vergleich</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="28 Szenen aus TASTATOUR, einmal am Desktop und einmal im Browser gerendert: mit Schieberegler, Differenzbild, Messwerten und technischen Unterschieden.">
+<link rel="icon" href="../assets/bilder/symbol.png"><link rel="stylesheet" href="../assets/seiten.css">
+<style>
+:root{color-scheme:dark;--grund:#0b0d24;--flaeche:#151a3f;--linie:#4a5190;--text:#fff;--leise:#c3c9ec;--gelb:#ffd23f;--desk:#3987e5;--web:#d95926}
+*{box-sizing:border-box}body{margin:0;background:var(--grund);color:var(--text);font:17px/1.5 Lauf,system-ui,sans-serif}
+.rand{max-width:1500px;margin:0 auto;padding:0 max(2vw,14px)}.leiste{padding:12px 0}h1,h2{font-family:Titel,sans-serif;line-height:1.15;text-wrap:balance}h1{font-size:clamp(27px,3.6vw,50px);margin:14px 0 10px}h2{font-size:clamp(21px,2vw,29px);margin:64px 0 12px}p{max-width:72ch;margin:0 0 12px}a{color:#9fd4ff}.leiste a{color:inherit}
+:focus-visible{outline:4px solid #7cd6ff;outline-offset:2px}button,select{font:inherit;color:inherit}
+.bedien{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:end;margin:20px 0 12px}fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-size:15px;color:var(--leise);margin-bottom:5px}
+.wahl{display:flex;flex-wrap:wrap;gap:0}.wahl label{position:relative;cursor:pointer}.wahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.wahl span{display:flex;align-items:center;min-height:44px;padding:4px 15px;border:2px solid var(--linie);margin-right:-2px;background:var(--flaeche)}.wahl label:first-child span{border-radius:11px 0 0 11px}.wahl label:last-child span{border-radius:0 11px 11px 0}.wahl input:checked+span{background:var(--gelb);border-color:var(--gelb);color:#181330}.wahl input:focus-visible+span{outline:4px solid #7cd6ff;outline-offset:2px;z-index:1}.wahl label:hover input:not(:checked)+span{background:#23296a}
+#buehne{position:relative;aspect-ratio:16/10;max-height:min(82vh,1000px);width:min(100%,calc(min(82vh,1000px)*1.6));margin:0;overflow:hidden;border-radius:12px;background:#000;touch-action:pan-y;user-select:none;isolation:isolate;--p:50%;--z:1;--x:50%;--y:50%}
+.lage{position:absolute;inset:0;overflow:hidden}.lage img{display:block;width:100%;height:100%;transform:scale(var(--z));transform-origin:var(--x) var(--y)}
+.marke{position:absolute;top:14px;padding:6px 14px;border-radius:9px;background:#0b0d24e8;font-size:16px;pointer-events:none;z-index:3;max-width:44%}.marke.d{left:14px}.marke.w{right:14px}
+#griff{position:absolute;inset:0 auto 0 var(--p);width:4px;margin-left:-2px;background:var(--gelb);z-index:2;pointer-events:none}#griff::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;translate:-50% -50%;border-radius:50%;background:var(--gelb) linear-gradient(#181330,#181330) 50%/2px 18px no-repeat;box-shadow:0 2px 14px #000a}
+[data-art=schieber] .lage.d{clip-path:inset(0 calc(100% - var(--p)) 0 0);z-index:1}[data-art=schieber]{cursor:ew-resize}
+#buehne:not([data-art=schieber]) #griff{display:none}
+#buehne[data-art=neben]{aspect-ratio:32/10;width:100%;max-height:none;background:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}[data-art=neben] .lage{position:relative;inset:auto;border-radius:12px}[data-art=neben] .marke.w{left:calc(50% + 18px);right:auto}
+[data-art=wechsel] .lage.d,[data-art=wechsel] .marke.d{z-index:3}[data-art=wechsel]:not(.zeigd) .lage.d,[data-art=wechsel]:not(.zeigd) .marke.d,[data-art=wechsel].zeigd .marke.w{visibility:hidden}[data-art=wechsel]{cursor:pointer}
+[data-art=diff] .bilder{filter:brightness(var(--k,8))}.bilder{display:contents}[data-art=diff] .bilder{display:block;position:absolute;inset:0;isolation:isolate}[data-art=diff] .lage.d{mix-blend-mode:difference}[data-art=diff] .marke.w{display:none}
+.unter{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:12px 0}.unter label{display:flex;gap:10px;align-items:center;min-height:44px}.unter input[type=range]{width:min(320px,50vw);accent-color:var(--gelb);height:26px}.knopf{min-height:44px;padding:6px 18px;border-radius:11px;border:2px solid var(--linie);background:var(--flaeche);cursor:pointer;text-decoration:none;color:#fff;display:inline-flex;align-items:center}.knopf:hover{border-color:#fff}
+.kopfz{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}.kopfz h3{font:700 23px/1.2 Titel;margin:0}
+.werte{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 30px;margin:10px 0 8px;padding:0}.werte div{border-top:2px solid var(--linie);padding:9px 0}.werte dt{font-size:16px;color:var(--leise)}.werte dd{margin:0;font-size:27px;line-height:1.2}
+#szenen{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:12px;padding:0;margin:16px 0 0;list-style:none}#szenen button{display:block;width:100%;height:100%;padding:0 0 9px;border:3px solid transparent;border-radius:12px;background:var(--flaeche);cursor:pointer;overflow:hidden;text-align:left;font-size:16px;line-height:1.25}#szenen button:hover{border-color:var(--linie)}#szenen button[aria-current]{border-color:var(--gelb)}#szenen img{display:block;width:100%;aspect-ratio:16/10;margin-bottom:8px}#szenen span{display:block;padding:0 10px}
+.tab{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--linie)}thead th{color:var(--leise);font-weight:400;border-bottom-width:2px}tbody th{font-weight:400}td.z,th.z{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td small{display:block;color:var(--leise);font-size:15px}
+.leg{display:flex;gap:22px;margin:14px 0 6px}.leg span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:var(--c)}
+.dia{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px 18px;align-items:center;max-width:1000px;margin:12px 0}.dia .n{font-size:16px}.bal{display:grid;gap:2px}.bal div{display:flex;align-items:center;gap:9px;font-size:15px;height:21px;font-variant-numeric:tabular-nums}.bal i{display:block;height:15px;border-radius:0 4px 4px 0;background:var(--c);min-width:3px}
+footer{margin:70px 0 40px;color:var(--leise)}[hidden]{display:none!important}
+@media(max-width:760px){#buehne[data-art=neben]{aspect-ratio:16/20;grid-template-columns:1fr}[data-art=neben] .marke.w{left:14px;top:calc(50% + 18px)}.wahl span{padding:4px 10px;font-size:16px}.marke{font-size:14px;padding:4px 9px}.leiste{font-size:15px}.leiste a{padding:8px 9px}.dia{grid-template-columns:1fr;gap:4px}.bal{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<div class="rand">
+<nav class="leiste" aria-label="Seiten"><a href="../">Spiel</a><a href="../audio-explorer/">Audio-Explorer</a><a href="./" aria-current="page">Desktop und Web</a><a href="https://github.com/deep2universe/tastatour">GitHub</a></nav>
+<h1>Desktop und Web im Vergleich</h1>
+<p>Beide Fassungen entstehen aus demselben Quellcode. Hier siehst du 28 Szenen, je einmal vom Desktop-Programm und vom Browser gerendert: gleiche Zufallszahlen, gleicher Augenblick, 1440 × 900 Bildpunkte.</p>
+
+<div class="bedien">
+<fieldset><legend>Ansicht</legend><div class="wahl" id="art"><label><input type="radio" name="art" value="schieber" checked><span>Schieberegler</span></label><label><input type="radio" name="art" value="neben"><span>Nebeneinander</span></label><label><input type="radio" name="art" value="wechsel"><span>Wechseln</span></label><label><input type="radio" name="art" value="diff"><span>Differenz</span></label></div></fieldset>
+<fieldset><legend>Bildqualität im Web</legend><div class="wahl" id="fass"><label><input type="radio" name="fass" value="standard" checked><span>Standard</span></label><label><input type="radio" name="fass" value="sparsam"><span>Sparsam</span></label><label><input type="radio" name="fass" value="minimal"><span>Minimal</span></label></div></fieldset>
+<fieldset><legend>Vergrößerung</legend><div class="wahl" id="zoom"><label><input type="radio" name="zoom" value="1" checked><span>1×</span></label><label><input type="radio" name="zoom" value="2"><span>2×</span></label><label><input type="radio" name="zoom" value="4"><span>4×</span></label></div></fieldset>
+</div>
+
+<div id="buehne" data-art="schieber"><div class="bilder"><div class="lage w"><img id="bw" alt="" draggable="false"></div><div class="lage d"><img id="bd" alt="" draggable="false"></div></div><span class="marke d" id="md">Desktop</span><span class="marke w" id="mw">Web</span><div id="griff"></div></div>
+
+<div class="unter"><label id="l-p">Trennlinie<input type="range" id="p" min="0" max="100" step="0.5" value="50"></label><label id="l-k" hidden>Verstärkung<input type="range" id="k" min="1" max="30" value="8"><output id="ko">8×</output></label><button class="knopf" id="auto" hidden>Anhalten</button><span id="tipp" role="status"></span></div>
+<div class="kopfz"><h3 id="titel"></h3><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="knopf" id="vor">Vorige Szene</button><button class="knopf" id="nach">Nächste Szene</button><a class="knopf" id="live">Im Browser live ansehen</a></span></div>
+<dl class="werte"><div><dt>Strukturähnlichkeit (SSIM)</dt><dd id="w1"></dd></div><div><dt>Mittlere Farbabweichung</dt><dd id="w2"></dd></div><div><dt>Bildpunkte mit deutlicher Abweichung</dt><dd id="w3"></dd></div></dl>
+<p id="notiz"></p>
+<ul id="szenen" aria-label="Szenen"></ul>
+
+<h2>Drei Qualitätsstufen im Web</h2>
+<p>Das Spiel startet im Browser mit „Standard“. Ruckelt es dauerhaft, senkt es die Bildqualität von selbst in bis zu fünf Schritten. „Sparsam“ zeigt den dritten Schritt, „Minimal“ den letzten. In den Einstellungen lässt sich die Automatik abschalten.</p>
+<div class="tab"><table><thead><tr><th>Stufe</th><th>Interne Auflösung</th><th>Kantenglättung</th><th>Details</th><th class="z">Teilchen im Schwarm</th><th class="z">SSIM im Mittel</th></tr></thead><tbody id="stufen"></tbody></table></div>
+
+<h2>Bildzeiten</h2>
+<p>So lange rechnen Prozessor und Grafikkarte an einem Bild, gemessen auf einem schnellen Spielerechner bei 1440 × 900 Bildpunkten. Für 60 Bilder je Sekunde dürfen es höchstens 16,7 Millisekunden sein.</p><p>Das Web ist hier nicht langsamer als der Desktop, denn es zeichnet weniger Haare und glättet Kanten nur vierfach. Die Zeit, die der Browser zusätzlich für die Anzeige braucht, ist nicht enthalten. Zwischen zwei Messungen schwanken die Werte um etwa 15 %.</p>
+<div class="leg"><span style="--c:var(--desk)">Desktop</span><span style="--c:var(--web)">Web, Standard</span></div>
+<div class="dia" id="dia"></div>
+<div class="tab"><table><caption style="text-align:left;color:var(--leise);padding-bottom:6px">Millisekunden je Bild, weniger ist besser</caption><thead><tr><th>Szene</th><th class="z">Desktop</th><th class="z">Web, gleiche Einstellungen</th><th class="z">Web, Standard</th><th class="z">Web, Sparsam</th><th class="z">Web, Minimal</th></tr></thead><tbody id="zeiten"></tbody></table></div>
+
+<h2>Was technisch anders ist</h2>
+<div class="tab"><table><thead><tr><th style="width:19%">Bereich</th><th style="width:27%">Desktop</th><th style="width:27%">Web</th><th>Was du davon merkst</th></tr></thead><tbody>
+<tr><th>Grafikschnittstelle</th><td>OpenGL 4.6</td><td>WebGL 2</td><td>Nichts, solange der Browser Hardwarebeschleunigung nutzt.</td></tr>
+<tr><th>Fell</th><td>bis 200.000 Haare je Tier</td><td>bis 120.000 Haare je Tier</td><td>In Nahaufnahmen ist das Fell am Desktop etwas dichter.</td></tr>
+<tr><th>Kantenglättung</th><td>8-fach</td><td>4-fach, bei „Automatik“ auch weniger</td><td>Feine Haarspitzen und Grashalme wirken im Web minimal rauer.</td></tr>
+<tr><th>Funken und Teilchen</th><td>bis 1.048.576, dazu 524.288 im Schwarm</td><td>bis 131.072</td><td>Bei großen Effekten fliegen im Web weniger Funken.</td></tr>
+<tr><th>Berechnungen auf der Grafikkarte</th><td>Compute-Shader</td><td>dieselben Formeln als Bild-Durchgänge</td><td>Bewegungen sehen gleich aus.</td></tr>
+<tr><th>Auflösung</th><td>volle Bildschirmauflösung</td><td>höchstens 2560 Bildpunkte breit</td><td>Auf 4K-Bildschirmen ist das Web etwas weicher.</td></tr>
+<tr><th>Fellberechnung beim Laden</th><td>mehrere Prozessorkerne</td><td>Web Worker im Hintergrund</td><td>Ein Tier erscheint im Web manchmal einen Moment später mit vollem Fell.</td></tr>
+<tr><th>Ton</th><td>direkt über das Betriebssystem</td><td>AudioWorklet mit eigenem WebAssembly</td><td>Klingt gleich, die Browser fügen je nach Gerät etwas Verzögerung hinzu.</td></tr>
+<tr><th>Stimmen</th><td>alle 1.052 Aufnahmen liegen auf der Festplatte</td><td>werden geladen, bevor sie gebraucht werden</td><td>Bei sehr langsamer Leitung wartet eine Stimme, bis sie vollständig da ist. Der Untertitel wartet mit.</td></tr>
+<tr><th>Start</th><td>installiertes Programm</td><td>1,4 MB, danach nach und nach 57 MB Stimmen</td><td>Das Spiel beginnt, bevor die Stimmen vollständig geladen sind.</td></tr>
+<tr><th>Spielstand</th><td>Dateien im Benutzerordner</td><td>Speicher des Browsers</td><td>Wer Browserdaten löscht, löscht auch den Fortschritt. Beide Fassungen teilen keinen Spielstand.</td></tr>
+<tr><th>Einstellungen</th><td>Monitor, Fenster, Bildrate, Kantenglättung</td><td>Vollbild und automatische Qualität</td><td>Die Einstellungsseite sieht darum anders aus.</td></tr>
+<tr><th>Tasten</th><td>alle Tasten gehören dem Spiel</td><td>einige Kürzel wie Strg+W behält der Browser</td><td>Beim normalen Tippen macht das keinen Unterschied.</td></tr>
+</tbody></table></div>
+
+<h2>Alle Messwerte</h2>
+<div class="tab"><table><thead><tr><th>Szene</th><th class="z">SSIM Standard</th><th class="z">SSIM Sparsam</th><th class="z">SSIM Minimal</th><th class="z">Abweichung Standard</th><th class="z">Deutlich anders, Standard</th></tr></thead><tbody id="alle"></tbody></table></div>
+
+<h2>So wurde verglichen</h2>
+<p>Ein Testlauf spielt in beiden Fassungen dasselbe Drehbuch ab: feste Zufallszahlen, feste Zeitschritte, dieselben Tastendrücke. Danach wird das fertige Bild gespeichert. Die Sprachausgabe ist dabei ausgeschaltet. Das Filmkorn bleibt wie im Spiel an; beide Fassungen berechnen es gleich.</p>
+<p><b>SSIM</b> misst, wie ähnlich sich Strukturen in zwei Bildern sind; 100 % heißt gleich. <b>Mittlere Farbabweichung</b> ist der Durchschnitt über alle Bildpunkte auf einer Skala von 0 bis 255. Als <b>deutlich</b> zählt ein Bildpunkt, wenn seine Helligkeit um mehr als 16 von 255 abweicht. Fell und Gras bestehen aus sehr feinen Linien: Dort führt schon eine andere Kantenglättung zu messbaren Unterschieden, die mit bloßem Auge kaum auffallen.</p>
+<p>Die gezeigten Bilder sind verlustbehaftet als WebP gespeichert, gemessen wurde an den unkomprimierten Aufnahmen. Die verstärkte Differenzansicht zeigt deshalb auch schwache Spuren der Kompression.</p>
+<footer>Dieses Repository enthält die fertige Webfassung. <a href="https://github.com/deep2universe/tastatour">Zum Repository</a></footer>
+</div>
+<script type="module">
+const D = await (await fetch('daten.json?v=45b3d0f139')).json(), $ = s => document.querySelector(s), b = $('#buehne'), de = (n, k = 1) => n.toLocaleString('de', { minimumFractionDigits: k, maximumFractionDigits: k }), NAME = { standard: 'Standard', sparsam: 'Sparsam', minimal: 'Minimal' }, bild = (s, f) => `bilder/${s}_${f}.webp`, ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NOTIZ = {
+  start: 'Der Schriftzug besteht aus einzelnen Teilchen. In beiden Fassungen fliegen sie dieselbe Bahn, einzelne Punkte landen minimal versetzt.',
+  heim_k: 'Fell und Gras bestehen aus sehr feinen Linien. Darum zeigt diese Szene den größten Unterschied zwischen den Qualitätsstufen. Vergleiche die Haarspitzen bei vierfacher Vergrößerung.',
+  tier: 'In „Standard“ ist das Fell kaum vom Desktop zu unterscheiden. In „Sparsam“ und „Minimal“ werden die Haare gröber, weil mit kleinerer Auflösung gerechnet wird.',
+  uebung_k: 'Der Unterschied steckt fast nur im Gras und im Fell. Text und Tastatur sind gleich.',
+  einst: 'Hier unterscheiden sich die Inhalte: Im Web gibt es Vollbild und automatische Qualität, am Desktop zusätzlich VSync, Bildlimit und Monitorwahl.',
+  statistik: 'Die Farbschwaden im Hintergrund sind eine Strömungssimulation und verlaufen leicht anders. Tastatur, Zahlen und Kurve sind gleich.',
+  g_planet: 'Der getroffene Brocken steht in beiden Aufnahmen etwas anders gedreht. Der Rest des Bildes ist gleich.',
+  g_garden: 'Der Baum wächst in beiden Fassungen mit leicht anderen Winkeln, die Blütenblätter fallen an anderer Stelle. Das Spiel selbst läuft gleich.',
+  g_beat: 'Tiere und Lichter bewegen sich gleich. In den sparsamen Stufen wird vor allem das Fell gröber.'
+};
+let szene = D.szenen.find(s => s.id === 'tier') || D.szenen[0], fass = 'standard', art = 'schieber', uhr = 0, laeuft = !ruhig;
+const wert = n => document.querySelector(`[name=${n}]:checked`).value, setz = (n, v) => { const e = document.querySelector(`[name=${n}][value="${v}"]`); if (e) e.checked = true; };
+{ const [s, f, a] = location.hash.slice(1).split(','); szene = D.szenen.find(x => x.id === s) || szene; if (NAME[f]) setz('fass', f); if (a) setz('art', a); }
+$('#szenen').innerHTML = D.szenen.map(s => `<li><button data-s="${s.id}"><img src="bilder/klein/${s.id}.webp" width="240" height="150" loading="lazy" alt=""><span>${s.titel}</span></button></li>`).join('');
+let lauf = 0;
+async function zeig(merken = true) {
+  const n = ++lauf; fass = wert('fass'); art = wert('art'); const w = szene.web[fass], vd = new Image(), vw = new Image(); vd.src = bild(szene.id, 'desktop'); vw.src = bild(szene.id, fass);
+  await Promise.all([vd.decode(), vw.decode()]).catch(() => {}); if (n !== lauf) return;   // beide Bilder gleichzeitig tauschen
+  $('#bd').src = vd.src; $('#bw').src = vw.src; $('#bd').alt = `${szene.titel}, Desktop`; $('#bw').alt = `${szene.titel}, Web in der Stufe ${NAME[fass]}`; b.dataset.art = art; $('#md').textContent = art === 'diff' ? `Unterschied zwischen Desktop und Web, ${NAME[fass]}` : 'Desktop'; $('#mw').textContent = `Web, ${NAME[fass]}`;
+  $('#titel').textContent = szene.titel; $('#w1').textContent = de(w.ssim * 100) + ' %'; $('#w2').textContent = de(w.mittel, 2) + ' von 255'; $('#w3').textContent = de(w.sichtbar) + ' %'; $('#notiz').textContent = NOTIZ[szene.id] || ''; $('#notiz').hidden = !NOTIZ[szene.id];
+  $('#live').href = szene.live ? `../?szene=${szene.live[0]}&welt=${szene.live[1] ? 'kinder' : 'erwachsene'}&sofort` : '../'; for (const x of document.querySelectorAll('#szenen button')) x.toggleAttribute('aria-current', x.dataset.s === szene.id);
+  $('#l-p').hidden = art !== 'schieber'; $('#l-k').hidden = art !== 'diff'; $('#auto').hidden = art !== 'wechsel'; tipp(); clearInterval(uhr); b.classList.remove('zeigd'); if (art === 'wechsel') { b.classList.add('zeigd'); if (laeuft) uhr = setInterval(() => b.classList.toggle('zeigd'), 900); }
+  if (merken) history.replaceState(null, '', `#${szene.id},${fass},${art}`);
+}
+function tipp() { $('#tipp').textContent = +wert('zoom') > 1 ? 'Bewege den Zeiger über das Bild, um den Ausschnitt zu verschieben.' : art === 'wechsel' ? 'Ein Klick auf das Bild schaltet von Hand um.' : art === 'diff' ? 'Schwarz heißt gleich.' : ''; $('#auto').textContent = laeuft ? 'Anhalten' : 'Von selbst wechseln'; }
+const gehe = s => { szene = s; zeig(); }, schritt = d => gehe(D.szenen[(D.szenen.indexOf(szene) + d + D.szenen.length) % D.szenen.length]);
+$('#szenen').onclick = e => { const k = e.target.closest('button'); if (k) { gehe(D.szenen.find(s => s.id === k.dataset.s)); b.scrollIntoView({ block: 'center', behavior: ruhig ? 'auto' : 'smooth' }); } }; $('#vor').onclick = () => schritt(-1); $('#nach').onclick = () => schritt(1);
+$('#art').onchange = $('#fass').onchange = () => zeig(); $('#zoom').onchange = () => { b.style.setProperty('--z', wert('zoom')); tipp(); };
+$('#p').oninput = e => b.style.setProperty('--p', e.target.value + '%'); $('#k').oninput = e => { b.style.setProperty('--k', e.target.value); $('#ko').textContent = e.target.value + '×'; }; $('#auto').onclick = () => { laeuft = !laeuft; zeig(false); };
+let zieht = false; const an = e => { const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100, g = v => Math.max(0, Math.min(100, v)); if (zieht && art === 'schieber') { b.style.setProperty('--p', g(x) + '%'); $('#p').value = g(x); } let zx = x, zy = y; if (art === 'neben') { if (innerWidth > 760) zx = x % 50 * 2; else zy = y % 50 * 2; } if (!zieht || art !== 'schieber') { b.style.setProperty('--x', g(zx) + '%'); b.style.setProperty('--y', g(zy) + '%'); } };
+b.onpointerdown = e => { zieht = true; try { b.setPointerCapture(e.pointerId); } catch {} an(e); }; b.onpointermove = an; b.onpointerup = b.onpointercancel = () => { zieht = false; }; b.onclick = () => { if (art === 'wechsel') { laeuft = false; clearInterval(uhr); b.classList.toggle('zeigd'); tipp(); } };
+const mittel = (f, k) => D.szenen.reduce((m, s) => m + s.web[f][k], 0) / D.szenen.length;
+$('#stufen').innerHTML = [['standard', '100 %', '4-fach', 'hoch', '100 %'], ['sparsam', '75 %', '2-fach', 'niedrig', '35 %'], ['minimal', '50 %', 'keine', 'niedrig', '15 %']].map(([f, a, k, d, t]) => `<tr><th>${NAME[f]}</th><td>${a}</td><td>${k}</td><td>${d}</td><td class="z">${t}</td><td class="z">${de(mittel(f, 'ssim') * 100)} %</td></tr>`).join('');
+$('#alle').innerHTML = D.szenen.map(s => `<tr><th>${s.titel}</th>${['standard', 'sparsam', 'minimal'].map(f => `<td class="z">${de(s.web[f].ssim * 100)} %</td>`).join('')}<td class="z">${de(s.web.standard.mittel, 2)}</td><td class="z">${de(s.web.standard.sichtbar)} %</td></tr>`).join('');
+const Z = Object.entries(D.zeiten).map(([id, z]) => [D.szenen.find(s => s.id === id).titel, z]), gr = Math.max(...Z.flatMap(([, z]) => [z.desktop, z.standard])), balk = (n, v, f, c) => `<div title="${n}, ${f}: ${de(v, 2)} ms, das sind ${Math.round(1000 / v)} Bilder je Sekunde"><i style="--c:var(--${c});width:${v / gr * 78}%"></i>${de(v, 2)} ms</div>`;
+$('#dia').innerHTML = Z.map(([n, z]) => `<div class="n">${n}</div><div class="bal">${balk(n, z.desktop, 'Desktop', 'desk')}${balk(n, z.standard, 'Web', 'web')}</div>`).join('');
+$('#zeiten').innerHTML = Z.map(([n, z]) => `<tr><th>${n}</th>${['desktop', 'gleich', 'standard', 'sparsam', 'minimal'].map(f => `<td class="z">${z[f] ? de(z[f], 2) : ''}</td>`).join('')}</tr>`).join('');
+zeig(false);
+</script>
+</body>
+</html>

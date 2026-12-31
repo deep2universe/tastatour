@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>TASTATOUR · Zehn-Finger-Schreiben mit Fell und Sternen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lerne mit zehn Fingern zu tippen: mit Flauschtieren in der Kinderwelt oder zwischen Sternen und Bauamt. Läuft direkt im Browser.">
+<meta property="og:title" content="TASTATOUR"><meta property="og:description" content="Zehn-Finger-Schreiben lernen, mit Fell und Sternen. Direkt im Browser."><meta property="og:image" content="https://deep2universe.github.io/tastatour/assets/bilder/vorschau.jpg"><meta property="og:url" content="https://deep2universe.github.io/tastatour/">
+<link rel="icon" href="assets/bilder/symbol.png"><link rel="stylesheet" href="assets/seiten.css">
+<link rel="preload" as="fetch" crossorigin href="spiel/spiel.wasm.gz?v=cb922c3f86"><link rel="preload" as="fetch" crossorigin href="spiel/daten.gz?v=351958122a">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:#0b0d24;color:#fff;font:17px/1.45 Lauf,system-ui,sans-serif;overflow:hidden}
+#spielfeld{position:fixed;inset:0;margin:auto;display:none;outline:0;background:#000;touch-action:none}.spielt{background:#000}.spielt #spielfeld{display:block}.spielt .start{display:none}
+.start{position:relative;min-height:100%;height:100dvh;overflow:auto;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto}
+.welt{position:absolute;inset:0;z-index:-1;overflow:hidden}.welt img{position:absolute;top:0;height:100%;width:58%;object-fit:cover}
+.welt .k{left:0;object-position:74% 50%;clip-path:polygon(0 0,100% 0,79.3% 100%,0 100%)}.welt .e{right:0;object-position:52% 50%;clip-path:polygon(27.6% 0,100% 0,100% 100%,6.9% 100%)}
+.leiste{justify-self:end;padding:14px max(2vw,12px);text-shadow:0 1px 3px #000}
+h1{margin:0;align-self:start;display:grid;grid-template-columns:55.5% 1fr;align-items:center;gap:0;line-height:1;padding-top:max(1vh,4px)}
+h1 span{font-size:clamp(44px,10.4vw,190px)}h1 .a{font-family:Kind;text-align:right;color:#fff;-webkit-text-stroke:.16em #6a3aa8;paint-order:stroke fill;letter-spacing:.01em}
+h1 .b{font-family:Titel;font-size:clamp(33px,7.9vw,144px);padding-left:.12em;background:linear-gradient(90deg,#59b8ff,#b46bff 45%,#ff4d8d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pult{justify-self:center;width:min(620px,calc(100vw - 24px));margin:0 0 max(3.5vh,14px);background:#0e1130;border-radius:26px;padding:22px 24px 18px;box-shadow:0 18px 60px #000a}
+.pult>p{margin:0}.pult .satz{font-size:19px;text-wrap:balance;text-align:center;margin-bottom:16px}
+#los{position:relative;overflow:hidden;isolation:isolate;display:block;width:100%;min-height:76px;border:0;border-radius:18px;background:#3a3f6e;color:#fff;font:700 27px/1 Titel,sans-serif;cursor:pointer}
+#los:disabled{cursor:progress}.bereit #los{background:#ffd23f;color:#181330}.bereit #los:hover{background:#ffe07a}:focus-visible{outline:4px solid #7cd6ff;outline-offset:3px}
+#fortschritt{height:8px;border-radius:4px;background:#2a2f5c;overflow:hidden;margin-top:14px}#balken{display:block;height:100%;background:#ffd23f;transform:scaleX(0);transform-origin:0 50%;transition:transform .15s linear}.bereit #fortschritt{display:none}
+.zeile{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;margin-top:12px;font-size:16px;color:#cfd4f2}.zeile label{display:flex;gap:9px;align-items:center;cursor:pointer;min-height:40px}input{width:21px;height:21px;margin:0;accent-color:#ffd23f}
+#rund{background:none;border:2px solid #7f87c4;color:#fff;border-radius:12px;min-height:44px;padding:6px 16px;font:inherit;cursor:pointer}#rund:hover{border-color:#fff}
+.fein{font-size:15px;color:#b9bfe4;margin-top:8px!important}.tast{display:none}.problem #los,.problem #fortschritt{display:none}.problem #stand-text{font-size:19px;color:#fff}
+@media(hover:none) and (pointer:coarse){.tast{display:block;background:#ffd23f;color:#181330;border-radius:12px;padding:10px 14px;margin:0 0 14px!important}}
+@media(max-width:760px){.welt img{width:100%;height:54%}.welt .k{clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}.welt .e{top:auto;bottom:0;clip-path:polygon(0 24%,100% 6%,100% 100%,0 100%)}
+.leiste{justify-self:stretch;justify-content:center;font-size:15px;padding:4px;background:#0e1130}.leiste a{padding:8px 9px}.welt .k{object-position:50% 50%}h1{grid-template-columns:1fr;justify-items:center;padding-top:0}h1 .a{font-size:19vw}h1 .b{font-size:14.5vw;margin-top:-.05em;filter:drop-shadow(0 2px 3px #000)}.pult{padding:16px}}
+@media(max-height:560px) and (min-width:761px){h1 span{font-size:8vw}h1 .b{font-size:6vw}.pult .satz{display:none}}
+</style>
+<script type="application/json" id="stand">{"spiel.wasm.gz":{"groesse":571512,"roh":1506363,"v":"cb922c3f86"},"daten.gz":{"groesse":870594,"roh":4779566,"v":"351958122a"},"ton.wasm.gz":{"groesse":27849,"roh":77018,"v":"00c8418ad7"},"fell.wasm.gz":{"groesse":43070,"roh":103266,"v":"0085482c08"},"stimmen":{"anzahl":1052,"sekunden":4630.1,"bytes":56623358,"v":"c9c853f2b1"},"erst":11,"code":"45b3d0f139"}</script>
+</head>
+<body>
+<canvas id="spielfeld" tabindex="0" aria-label="Spielfeld von TASTATOUR"></canvas>
+<div class="start">
+<div class="welt" aria-hidden="true"><img class="k" src="assets/bilder/kinderwelt.webp" alt=""><img class="e" src="assets/bilder/galaxis.webp" alt=""></div>
+<nav class="leiste" aria-label="Seiten"><a href="./" aria-current="page">Spiel</a><a href="audio-explorer/">Audio-Explorer</a><a href="vergleich/">Desktop und Web</a><a href="https://github.com/deep2universe/tastatour">GitHub</a></nav>
+<h1 aria-label="TASTATOUR"><span class="a" aria-hidden="true">TASTA</span><span class="b" aria-hidden="true">TOUR</span></h1>
+<div class="pult">
+<p class="tast">Zum Spielen brauchst du eine Tastatur. Am Rechner macht es am meisten Spaß.</p>
+<p class="satz">Lerne, mit zehn Fingern zu schreiben: mit Flauschtieren oder zwischen Sternen und Bauamt.</p>
+<button id="los" disabled>Lädt</button>
+<div id="fortschritt" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100"><i id="balken"></i></div>
+<div class="zeile"><span id="stand-text" role="status">Lade das Spiel</span><button id="rund">Rundgang ansehen</button></div>
+<div class="zeile"><label><input type="checkbox" id="alle">Alle Stimmen im Hintergrund laden (57 MB)</label></div>
+<p class="fein"><span id="stimmen-stand"></span> Audio wurde mit KI generiert.</p>
+</div>
+</div>
+<noscript>Das Spiel braucht JavaScript.</noscript>
+<script src="spiel/spiel.js?v=45b3d0f139"></script><script type="module" src="spiel/start.js?v=45b3d0f139"></script>
+</body>
+</html>

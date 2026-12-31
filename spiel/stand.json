@@ -1,0 +1,30 @@
+{
+ "spiel.wasm.gz": {
+  "groesse": 571512,
+  "roh": 1506363,
+  "v": "cb922c3f86"
+ },
+ "daten.gz": {
+  "groesse": 870594,
+  "roh": 4779566,
+  "v": "351958122a"
+ },
+ "ton.wasm.gz": {
+  "groesse": 27849,
+  "roh": 77018,
+  "v": "00c8418ad7"
+ },
+ "fell.wasm.gz": {
+  "groesse": 43070,
+  "roh": 103266,
+  "v": "0085482c08"
+ },
+ "stimmen": {
+  "anzahl": 1052,
+  "sekunden": 4630.1,
+  "bytes": 56623358,
+  "v": "c9c853f2b1"
+ },
+ "erst": 11,
+ "code": "45b3d0f139"
+}

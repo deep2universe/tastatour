@@ -1,0 +1,7 @@
+/* Gemeinsames Gerüst der drei Seiten: Schriften, Kopfleiste */
+@font-face{font-family:Titel;src:url(fonts/Unbounded-Bold.ttf);font-display:swap}
+@font-face{font-family:Lauf;src:url(fonts/SpaceGrotesk-Medium.ttf);font-display:swap}
+@font-face{font-family:Kind;src:url(fonts/Fredoka-SemiBold.ttf);font-display:swap}
+.leiste{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font:16px/1.3 Lauf,system-ui,sans-serif}
+.leiste a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.leiste a:hover{background:#ffffff2b}.leiste a[aria-current]{background:#ffffff38}
